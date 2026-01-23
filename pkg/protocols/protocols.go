@@ -13,7 +13,6 @@ import (
 
 	"github.com/logrusorgru/aurora"
 
-	"github.com/projectdiscovery/nuclei/v3/pkg/authprovider"
 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog"
 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/frequency"
 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/stats"
@@ -133,8 +132,6 @@ type ExecutorOptions struct {
 	// JsCompiler is abstracted javascript compiler which adds node modules and provides execution
 	// environment for javascript templates
 	JsCompiler *compiler.Compiler
-	// AuthProvider is a provider for auth strategies
-	AuthProvider authprovider.AuthProvider
 	//TemporaryDirectory is the directory to store temporary files
 	TemporaryDirectory string
 	Parser             parser.Parser
@@ -303,7 +300,6 @@ func (e *ExecutorOptions) Copy() *ExecutorOptions {
 		Flow:                e.Flow,
 		IsMultiProtocol:     e.IsMultiProtocol,
 		JsCompiler:          e.JsCompiler,
-		AuthProvider:        e.AuthProvider,
 		TemporaryDirectory:  e.TemporaryDirectory,
 		Parser:              e.Parser,
 		ExportReqURLPattern: e.ExportReqURLPattern,
@@ -475,7 +471,6 @@ func (e *ExecutorOptions) ApplyNewEngineOptions(n *ExecutorOptions) {
 	e.WorkflowLoader = n.WorkflowLoader
 	e.ResumeCfg = n.ResumeCfg
 	e.JsCompiler = n.JsCompiler
-	e.AuthProvider = n.AuthProvider
 	e.TemporaryDirectory = n.TemporaryDirectory
 	e.Parser = n.Parser
 	e.ExportReqURLPattern = n.ExportReqURLPattern

@@ -13,7 +13,6 @@ import (
 	"github.com/projectdiscovery/useragent"
 
 	"github.com/projectdiscovery/gologger"
-	"github.com/projectdiscovery/nuclei/v3/pkg/authprovider"
 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz"
 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/expressions"
@@ -113,32 +112,6 @@ func (gr *generatedRequest) setReqURLPattern(reqURLPattern string) {
 		}
 	}
 	gr.requestURLPattern = reqURLPattern
-}
-
-// ApplyAuth applies the auth provider to the generated request
-func (g *generatedRequest) ApplyAuth(provider authprovider.AuthProvider) {
-	if provider == nil {
-		return
-	}
-	if g.request != nil {
-		authStrategies := provider.LookupURLX(g.request.URL)
-		for _, strategy := range authStrategies {
-			strategy.ApplyOnRR(g.request)
-		}
-	}
-	if g.rawRequest != nil {
-		parsed, err := urlutil.ParseAbsoluteURL(g.rawRequest.FullURL, true)
-		if err != nil {
-			gologger.Warning().Msgf("[authprovider] Could not parse URL %s: %s\n", g.rawRequest.FullURL, err)
-			return
-		}
-		authStrategies := provider.LookupURLX(parsed)
-		// here we need to apply it custom because we don't have a standard/official
-		// rawhttp request format ( which we probably should have )
-		for _, strategy := range authStrategies {
-			g.rawRequest.ApplyAuthStrategy(strategy)
-		}
-	}
 }
 
 func (g *generatedRequest) URL() string {

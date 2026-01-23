@@ -22,9 +22,9 @@ var (
 
 const (
 	TemplateConfigFileName          = ".templates-config.json"
-	NucleiTemplatesDirName          = "nuclei-templates"
-	OfficialNucleiTemplatesRepoName = "nuclei-templates"
-	NucleiIgnoreFileName            = ".nuclei-ignore"
+	NucleiTemplatesDirName          = "scanner-templates"
+	OfficialNucleiTemplatesRepoName = "scanner-templates"
+	NucleiIgnoreFileName            = ".scanner-ignore"
 	NucleiTemplatesIndexFileName    = ".templates-index" // contains index of official nuclei templates
 	NucleiTemplatesCheckSumFileName = ".checksum"
 	NewTemplateAdditionsFileName    = ".new-additions"
@@ -37,10 +37,10 @@ const (
 	CustomGitHubTemplatesDirName = "github"
 	CustomAzureTemplatesDirName  = "azure"
 	CustomGitLabTemplatesDirName = "gitlab"
-	BinaryName                   = "nuclei"
-	FallbackConfigFolderName     = ".nuclei-config"
-	NucleiConfigDirEnv           = "NUCLEI_CONFIG_DIR"
-	NucleiTemplatesDirEnv        = "NUCLEI_TEMPLATES_DIR"
+	BinaryName                   = "scanner"
+	FallbackConfigFolderName     = ".scanner-config"
+	NucleiConfigDirEnv           = "SCANNER_CONFIG_DIR"
+	NucleiTemplatesDirEnv        = "SCANNER_TEMPLATES_DIR"
 )
 
 // IsOutdatedVersion compares two versions and returns true
